@@ -1,0 +1,50 @@
+{
+ "pptxgenjs": "3.12.0",
+ "docx": "9.17.0",
+ "made": [
+  {
+   "file": "out/pitch-robot.pptx",
+   "expectSlides": 5,
+   "expectSources": 4
+  },
+  {
+   "file": "out/pitch-car.pptx",
+   "expectSlides": 5,
+   "expectSources": 4
+  },
+  {
+   "file": "out/pitch-game.pptx",
+   "expectSlides": 5,
+   "expectSources": 3
+  },
+  {
+   "file": "out/pitch-edu.pptx",
+   "expectSlides": 5,
+   "expectSources": 3
+  },
+  {
+   "file": "out/pitch-tech.pptx",
+   "expectSlides": 5,
+   "expectSources": 4
+  },
+  {
+   "file": "out/pitch-ecom.pptx",
+   "expectSlides": 5,
+   "expectSources": 4
+  },
+  {
+   "file": "out/pitch-food.pptx",
+   "expectSlides": 5,
+   "expectSources": 3
+  },
+  {
+   "file": "out/pitch-job.pptx",
+   "expectSlides": 5,
+   "expectSources": 3
+  },
+  {
+   "file": "out/one-robot.docx",
+   "expectHeadings": 4
+  }
+ ]
+}

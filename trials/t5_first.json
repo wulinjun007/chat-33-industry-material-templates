@@ -1,0 +1,168 @@
+{
+ "base": "http://127.0.0.1:47133/",
+ "at": "2026-12-22T09:37:33.416Z",
+ "passed": 31,
+ "total": 32,
+ "checks": [
+  {
+   "name": "行业 8 个、材料 5 种",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "打开即有打样预览",
+   "ok": true,
+   "detail": "5 页"
+  },
+  {
+   "name": "空表单时检查结果列出「还没填」",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "填入虚构示例后检查通过",
+   "ok": true,
+   "detail": "检查通过，可以交付"
+  },
+  {
+   "name": "示例值都带「虚构」",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "残留占位符被列出，字段标红",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "「第一」这类绝对化用语给出提醒",
+   "ok": true,
+   "detail": "可以交付，另有 1 条提醒「产品 / 服务名」用了「第一」，用于广告时属《广告法》第九条禁止的用语"
+  },
+  {
+   "name": "教育行业写「保证通过」被拦",
+   "ok": true,
+   "detail": "还有 1 个问题要改「产品 / 服务名」有保证性承诺「保证通过」（《广告法》第二十四条）"
+  },
+  {
+   "name": "汽车续航没写工况被拦（若这一套有续航字段）",
+   "ok": true,
+   "detail": "还有 1 个问题要改续航没写工况（CLTC / WLTP / EPA）"
+  },
+  {
+   "name": "销售演示有 5 页打样",
+   "ok": true,
+   "detail": "5"
+  },
+  {
+   "name": "下载 Markdown：含标题和来源说明",
+   "ok": true,
+   "detail": "material-robot-pitch-20261222.md"
+  },
+  {
+   "name": "下载 JSON：模板 id 和填写值",
+   "ok": true,
+   "detail": "material-robot-pitch-20261222.json"
+  },
+  {
+   "name": "下载 PPTX：是 zip 格式（PK 开头）",
+   "ok": true,
+   "detail": "material-robot-pitch-20261222.pptx 85312B"
+  },
+  {
+   "name": "PPTX 生成后给出页数提示",
+   "ok": true,
+   "detail": "已生成 PPTX（5 页），只含文字结构，视觉请在 PowerPoint / Keynote 里套品牌模板。"
+  },
+  {
+   "name": "一页式说明的打样是竖版",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "检查表 12 项，其中 4 项自动",
+   "ok": true,
+   "detail": "12/4"
+  },
+  {
+   "name": "手动勾选后完成数增加，且勾选保留",
+   "ok": true,
+   "detail": "已完成 5 / 12"
+  },
+  {
+   "name": "检查表标题显示当前这一套",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "40 套总览：40 个格子",
+   "ok": true,
+   "detail": "40"
+  },
+  {
+   "name": "点格子跳回装配并选中这一套",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "下载 40 套空白结构：40 个一级标题",
+   "ok": true,
+   "detail": "40"
+  },
+  {
+   "name": "刷新后所选行业和材料还在（只存本机）",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "清空这一套后回到「还没填」",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "方向键能切换标签页",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "验证只在最后一节 #verify",
+   "ok": true,
+   "detail": "s01,s02,s03,s04,tool,s06,s07,s08,s09,verify"
+  },
+  {
+   "name": "页面标注「AI 生成」和「来源：用户 Grok 对话，未独立核验」",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "全部图片加载成功",
+   "ok": true,
+   "detail": "23 张"
+  },
+  {
+   "name": "axe（WCAG 2.1 AA）0 项违规",
+   "ok": false,
+   "detail": "color-contrast(5) :: .sheet:nth-child(1) > .ph Element has insufficient color contrast of 3.7 (foreground color: #8a847c, background colo || .sheet:nth-child(2) > .ph Element has insufficient color contrast of 3.7 (foreground color: #8a847c, background colo || .sheet:nth-child(3) > .ph Element has insufficient color contrast of 3.7 (foreground color: #8a847c, background colo"
+  },
+  {
+   "name": "没有 JS 报错",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "不请求外部资源",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "没有 4xx/5xx",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "手机宽 390px 无横向溢出",
+   "ok": true,
+   "detail": "0px"
+  }
+ ]
+}

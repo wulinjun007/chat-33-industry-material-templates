@@ -1,0 +1,126 @@
+{
+ "passed": 24,
+ "total": 24,
+ "results": [
+  {
+   "name": "8 个行业 × 5 种材料 = 40 套，id 不重复",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "每套都有信息结构、版式规则、行业字段",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "每套至少 1 个必须带来源的数字字段",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "同一套里字段 key 不重复",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "40 套的虚构示例全部通过检查（0 个错误）",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "示例值都带「虚构」字样",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "空表：每个字段都报「还没填」",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "占位符没替换会报错",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "数字没有来源会报错",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "来源没写日期给提醒",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "「全网第一」「最低价」触发广告法第九条提醒；「第一步」「第一季度」不误报",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "教育：「保过」「提分 30」报《广告法》第二十四条",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "非教育行业不套用第二十四条",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "汽车：续航没写工况报错，写 CLTC 通过",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "汽车：写「自动驾驶」给提醒",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "机器人：精度没写测试条件给提醒",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "求职：手机号只提醒打码；其他行业出现手机号是错误",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "案例：有客户评价但没写已授权，报错",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "案例：客户评价可以留空",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "一页式超过 400 字给提醒",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "检查表 12 项，自动项随检查结果变化",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Markdown 导出：标题、来源、版式都在",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "空白结构导出：每个字段都有占位",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "slides：页数 = 章节数",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

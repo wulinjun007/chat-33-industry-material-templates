@@ -1,0 +1,30 @@
+// t1：lib/core.js 单元测试。node t1_core.js
+const M = require("../lib/core.js"), fs = require("fs"); const R = []; let passed = 0;
+function t(name, fn) { let r; try { r = fn(); } catch (e) { r = "异常：" + e.message; } const ok = r === true; if (ok) passed++; R.push({ name, ok, detail: ok ? "" : String(r) }); }
+const ALL = M.all();
+t("8 个行业 × 5 种材料 = 40 套，id 不重复", () => ALL.length === 40 && new Set(ALL.map(x => x.id)).size === 40 || ALL.length);
+t("每套都有信息结构、版式规则、行业字段", () => ALL.every(x => x.sections.length >= 4 && x.layout.rules.length >= 3 && M.fields(x).some(f => f.ind)) || "缺");
+t("每套至少 1 个必须带来源的数字字段", () => ALL.every(x => M.fields(x).some(f => f.kind === "c")) || "缺");
+t("同一套里字段 key 不重复", () => ALL.every(x => { const k = M.fields(x).map(f => f.key); return new Set(k).size === k.length; }) || "重复");
+t("40 套的虚构示例全部通过检查（0 个错误）", () => { const bad = ALL.filter(x => M.check(x, M.demo(x)).some(i => i.level === "error")); return bad.length === 0 || bad.map(x => x.id + ":" + M.check(x, M.demo(x)).filter(i => i.level === "error")[0].msg).slice(0, 3).join(" | "); });
+t("示例值都带「虚构」字样", () => ALL.every(x => Object.entries(M.demo(x)).every(([k, v]) => /虚构/.test(v))) || "有示例没标虚构");
+t("空表：每个字段都报「还没填」", () => { const x = M.build("tech", "pitch"); const n = M.check(x, {}).filter(i => /还没填/.test(i.msg)).length; return n === M.fields(x).length || n; });
+t("占位符没替换会报错", () => { const x = M.build("food", "one"), v = M.demo(x); v.title = "[品牌名] 新店"; return M.check(x, v).some(i => i.level === "error" && /占位符/.test(i.msg)) || "没报"; });
+t("数字没有来源会报错", () => { const x = M.build("ecom", "intro"), v = M.demo(x); v.gmv__src = ""; return M.check(x, v).some(i => i.key === "gmv" && /没有来源/.test(i.msg)) || "没报"; });
+t("来源没写日期给提醒", () => { const x = M.build("ecom", "intro"), v = M.demo(x); v.gmv__src = "平台后台"; return M.check(x, v).some(i => i.key === "gmv" && i.level === "warn" && /日期/.test(i.msg)) || "没报"; });
+t("「全网第一」「最低价」触发广告法第九条提醒；「第一步」「第一季度」不误报", () => { const x = M.build("ecom", "one"), v = M.demo(x); v.p1 = "全网第一"; v.p2 = "最低价"; v.p3 = "第一步先领券，第一季度上新"; const i = M.check(x, v).filter(i => /第九条/.test(i.msg)).map(i => i.key); return (i.includes("p1") && i.includes("p2") && !i.includes("p3")) || i.join(","); });
+t("教育：「保过」「提分 30」报《广告法》第二十四条", () => { const x = M.build("edu", "pitch"), v = M.demo(x); v.sol = "签约保过"; v.outcome = "平均提分 30 分"; const i = M.check(x, v).filter(i => /第二十四条/.test(i.msg)); return i.length === 2 || i.length; });
+t("非教育行业不套用第二十四条", () => { const x = M.build("game", "pitch"), v = M.demo(x); v.sol = "保过"; return !M.check(x, v).some(i => /第二十四条/.test(i.msg)) || "误报"; });
+t("汽车：续航没写工况报错，写 CLTC 通过", () => { const x = M.build("car", "one"), v = M.demo(x); v.range = "600 km"; const a = M.check(x, v).some(i => i.key === "range" && i.level === "error"); v.range = "600 km（CLTC）"; const b = M.check(x, v).some(i => i.key === "range"); return (a && !b) || [a, b].join(","); });
+t("汽车：写「自动驾驶」给提醒", () => { const x = M.build("car", "intro"), v = M.demo(x); v.adas = "高速自动驾驶"; return M.check(x, v).some(i => i.key === "adas" && i.level === "warn") || "没报"; });
+t("机器人：精度没写测试条件给提醒", () => { const x = M.build("robot", "intro"), v = M.demo(x); v.acc = "±0.02 mm"; v.acc__src = "官网 2026"; return M.check(x, v).some(i => i.key === "acc" && /测试条件/.test(i.msg)) || "没报"; });
+t("求职：手机号只提醒打码；其他行业出现手机号是错误", () => { const a = M.build("job", "one"), va = M.demo(a); va.go = "电话 13812345678"; const b = M.build("tech", "one"), vb = M.demo(b); vb.go = "电话 13812345678"; return (M.check(a, va).some(i => i.level === "warn" && /打码/.test(i.msg)) && M.check(b, vb).some(i => i.level === "error" && /打码/.test(i.msg))) || "不对"; });
+t("案例：有客户评价但没写已授权，报错", () => { const x = M.build("tech", "case"), v = M.demo(x); v.auth = "口头同意"; return M.check(x, v).some(i => i.key === "quote" && i.level === "error") || "没报"; });
+t("案例：客户评价可以留空", () => { const x = M.build("tech", "case"), v = M.demo(x); v.quote = ""; return !M.check(x, v).some(i => i.key === "quote") || "误报"; });
+t("一页式超过 400 字给提醒", () => { const x = M.build("food", "one"), v = M.demo(x); v.p1 = "长".repeat(420); return M.check(x, v).some(i => /400 字/.test(i.msg)) || "没报"; });
+t("检查表 12 项，自动项随检查结果变化", () => { const x = M.build("ecom", "one"), v = M.demo(x); const a = M.autoChecks(x, M.check(x, v)); v.p1 = "全网第一"; const b = M.autoChecks(x, M.check(x, v)); return (M.CHECKLIST.length === 12 && a[5] === true && b[5] === false && a[0] === true) || JSON.stringify([a, b]); });
+t("Markdown 导出：标题、来源、版式都在", () => { const x = M.build("robot", "intro"), md = M.toMarkdown(x, M.demo(x)); return (/^# /.test(md) && md.includes("［来源：") && md.includes("A4 竖版")) || md.slice(0, 80); });
+t("空白结构导出：每个字段都有占位", () => { const x = M.build("game", "proposal"), md = M.toMarkdown(x, {}, true); return M.fields(x).every(f => md.includes("**" + f.label + "**：［")) || "缺"; });
+t("slides：页数 = 章节数", () => ALL.every(x => M.slides(x, M.demo(x)).length === x.sections.length) || "不等");
+fs.writeFileSync(__dirname + "/t1_result.json", JSON.stringify({ passed, total: R.length, results: R }, null, 1));
+console.log(passed + "/" + R.length); R.filter(r => !r.ok).forEach(r => console.log("FAIL", r.name, r.detail));

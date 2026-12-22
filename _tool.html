@@ -1,0 +1,29 @@
+<div class="tool-tabs" role="tablist" aria-label="材料装配台">
+<button role="tab" id="tab-a" aria-controls="pane-a" aria-selected="true">装配</button>
+<button role="tab" id="tab-b" aria-controls="pane-b" aria-selected="false" tabindex="-1">交付前检查表</button>
+<button role="tab" id="tab-c" aria-controls="pane-c" aria-selected="false" tabindex="-1">40 套总览</button>
+</div>
+<div class="pane" id="pane-a" role="tabpanel" aria-labelledby="tab-a">
+ <div class="row pick"><label for="m-ind">行业</label><select id="m-ind"></select><label for="m-type">材料</label><select id="m-type"></select>
+  <button type="button" id="b-demo">填入虚构示例</button><button type="button" id="b-clear">清空这一套</button></div>
+ <div class="spec" id="m-spec" aria-live="polite"></div>
+ <div class="assemble">
+  <form id="m-form" class="form" novalidate autocomplete="off"></form>
+  <div class="proofcol"><p class="lb">打样预览</p><div id="m-prev" class="proof"></div>
+   <p class="lb" id="m-issues-h">检查结果</p><ul id="m-issues" class="msgs" aria-labelledby="m-issues-h"></ul>
+   <div class="row"><button type="button" class="btn-main" id="b-md">下载 Markdown</button><button type="button" id="b-pptx">下载 PPTX</button><button type="button" id="b-json">下载 JSON</button></div>
+   <p class="hint" id="m-dl"></p></div>
+ </div>
+</div>
+<div class="pane" id="pane-b" role="tabpanel" aria-labelledby="tab-b" hidden>
+ <p class="hint">带「自动」标记的 4 项由装配页的检查结果决定，其余要你自己确认后勾选。勾选状态按每一套分开保存在本机。</p>
+ <p id="c-title" class="lb"></p>
+ <ul id="c-list" class="checklist"></ul>
+ <p id="c-sum" class="small" aria-live="polite"></p>
+ <p class="lb">本行业要特别注意</p><ul id="c-tips" class="small"></ul>
+</div>
+<div class="pane" id="pane-c" role="tabpanel" aria-labelledby="tab-c" hidden>
+ <p class="hint">8 个行业 × 5 种材料 = 40 套。格子里的数字是这一套的字段数；点格子去装配。</p>
+ <div class="tw" tabindex="0" role="region" aria-label="40 套模板"><table id="g-table"><thead><tr><th>行业</th></tr></thead><tbody></tbody></table></div>
+ <div class="row"><button type="button" id="b-allmd">下载 40 套空白结构（Markdown）</button></div>
+</div>

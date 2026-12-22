@@ -1,0 +1,102 @@
+{
+ "versions": {
+  "pptxgenjs": "3.12.0",
+  "docx": "9.17.0",
+  "python-pptx": "1.0.2",
+  "python-docx": "1.2.0"
+ },
+ "pptx": [
+  {
+   "file": "out/pitch-robot.pptx",
+   "slides": 5,
+   "expect": 5,
+   "sources": 7,
+   "expectSources": 3,
+   "ratio": 1.778,
+   "placeholders": 0,
+   "ok": true
+  },
+  {
+   "file": "out/pitch-car.pptx",
+   "slides": 5,
+   "expect": 5,
+   "sources": 7,
+   "expectSources": 3,
+   "ratio": 1.778,
+   "placeholders": 0,
+   "ok": true
+  },
+  {
+   "file": "out/pitch-game.pptx",
+   "slides": 5,
+   "expect": 5,
+   "sources": 6,
+   "expectSources": 3,
+   "ratio": 1.778,
+   "placeholders": 0,
+   "ok": true
+  },
+  {
+   "file": "out/pitch-edu.pptx",
+   "slides": 5,
+   "expect": 5,
+   "sources": 6,
+   "expectSources": 3,
+   "ratio": 1.778,
+   "placeholders": 0,
+   "ok": true
+  },
+  {
+   "file": "out/pitch-tech.pptx",
+   "slides": 5,
+   "expect": 5,
+   "sources": 7,
+   "expectSources": 3,
+   "ratio": 1.778,
+   "placeholders": 0,
+   "ok": true
+  },
+  {
+   "file": "out/pitch-ecom.pptx",
+   "slides": 5,
+   "expect": 5,
+   "sources": 7,
+   "expectSources": 3,
+   "ratio": 1.778,
+   "placeholders": 0,
+   "ok": true
+  },
+  {
+   "file": "out/pitch-food.pptx",
+   "slides": 5,
+   "expect": 5,
+   "sources": 6,
+   "expectSources": 3,
+   "ratio": 1.778,
+   "placeholders": 0,
+   "ok": true
+  },
+  {
+   "file": "out/pitch-job.pptx",
+   "slides": 5,
+   "expect": 5,
+   "sources": 6,
+   "expectSources": 3,
+   "ratio": 1.778,
+   "placeholders": 0,
+   "ok": true
+  }
+ ],
+ "docx": {
+  "file": "out/one-robot.docx",
+  "headings": 4,
+  "expect": 4,
+  "pageMM": [
+   210,
+   297
+  ],
+  "ok": true
+ },
+ "pptx_ok": 8,
+ "pptx_total": 8
+}
