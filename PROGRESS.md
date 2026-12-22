@@ -7,3 +7,9 @@
 - [x] 17:38 t5 本地首跑 + 5 轮去 AI 味（R1–R5），t5 本地重跑；测试脚本 3 处修正（勾选后重绘、改按新空状态文案判断）
 - [x] 17:38 33 本地完成：t5 32/32；R4 复核后把「项」改成小号单位，数字不再折行
 - [x] 17:44 本地完成，准备建仓推送
+- [x] 17:45 建仓 chat-33-industry-material-templates：{'id':'1506903770','url':'https://github.com/wulinjun007/chat-33-industry-material-templates'}
+- [x] 17:47 推 main（8f06a93…）、建 gh-pages、推 gh-pages（dd0be2c…，含 .nojekyll）；raw 上 index.html/.nojekyll/styles.css 均 200
+- [x] 17:50 curl HEAD 线上 45 个已发布文件，非 200：0（首次统计混入了未发布的本地软链和调试脚本，已剔除）
+- [x] 17:51 线上浏览器测试 t5 32/32；head_check 加汇总行，重新生成页面验证区
+- [x] 17:51 发现 _gen_site.py 生成的 index.html 里 pptxgen.bundle.js 的结束标签被写成 <\/script>（线上首版 index.html 经核对结束标签正常；本地故意复现该写法后工具表单不渲染，t5 超时失败）；已修正生成器并重新生成，本地 t5 重跑
+- [x] 17:53 推送验证结果更新（index/report/README/PROGRESS/head_check/t5_live_result）到 main 与 gh-pages
