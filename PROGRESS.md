@@ -13,3 +13,5 @@
 - [x] 17:51 线上浏览器测试 t5 32/32；head_check 加汇总行，重新生成页面验证区
 - [x] 17:51 发现 _gen_site.py 生成的 index.html 里 pptxgen.bundle.js 的结束标签被写成 <\/script>（线上首版 index.html 经核对结束标签正常；本地故意复现该写法后工具表单不渲染，t5 超时失败）；已修正生成器并重新生成，本地 t5 重跑
 - [x] 17:53 推送验证结果更新（index/report/README/PROGRESS/head_check/t5_live_result）到 main 与 gh-pages
+- [x] 17:59 验证结果已推 main 与 gh-pages；线上复检：curl HEAD 51 个已发布文件全部 200，线上 t5 32/32；head_check 汇总改为全量
+- [x] 17:59 最终同步：全量 head_check 与复检记录推 main 与 gh-pages

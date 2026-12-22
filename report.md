@@ -3,7 +3,7 @@
 - 仓库：https://github.com/wulinjun007/chat-33-industry-material-templates
 - 线上：https://wulinjun007.github.io/chat-33-industry-material-templates/
 - 视觉风格：印刷打样 · CMYK 色靶与裁切线（打样纸白底、四色色靶条（青 / 品红 / 黄 / 黑）、角线裁切标记与套准十字、等宽字体版头信息条，全部平涂，没有渐变）
-- 生成时间：2026-12-22 17:51（上海时间）
+- 生成时间：2026-12-22 17:59（上海时间）
 
 ## 01 需求
 
@@ -227,7 +227,7 @@ pandoc material.md -o material.pptx --reference-doc=brand-reference.pptx
 | t3 docx 9.17.0 生成 + python-docx 1.2.0 读回 | 标题 4/4，纸张 210 × 297 mm，符合 | trials/t3_result.json |
 | t5 页面与工具（本地，Chromium） | 32/32 通过 | trials/t5_result.json |
 | t5 页面与工具（线上地址） | 32/32 通过 | trials/t5_live_result.json |
-| curl -sI 线上全部文件 | # 汇总：45 个文件，非 200：0（2026-12-22 17:51 Asia/Shanghai） | trials/head_check.txt |
+| curl -sI 线上全部文件 | # 汇总：51 个已发布文件，非 200：0（2026-12-22 17:58 Asia/Shanghai，更新推送后全量复检） | trials/head_check.txt |
 
 ### 需要你确认或操作
 
